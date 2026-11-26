@@ -23,18 +23,21 @@ class ParserNav:
         return f"{self.state} is choosen"
 
 def render():
-    parser_nav = ParserNav()
+    if "parser_nav_state" not in st.session_state:
+        st.session_state.parser_nav_state = ParserOptions.SETTINGS
 
     left, right = st.columns(2)
 
-    if left.button("Extraction Settings", width="stretch"):
-        parser_nav.toggle(ParserOptions.SETTINGS)
+    if left.button("Extraction Settings", use_container_width=True):
+        st.session_state.parser_nav_state = ParserOptions.SETTINGS
+        st.rerun()
 
-    if right.button("Parser", width="stretch"):
-        parser_nav.toggle(ParserOptions.PARSER)
+    if right.button("Parser", use_container_width=True):
+        st.session_state.parser_nav_state = ParserOptions.PARSER
+        st.rerun()
 
-    if(parser_nav.get_state() == ParserOptions.SETTINGS):
+    if st.session_state.parser_nav_state == ParserOptions.SETTINGS:
         settings_component.render()
-        
-    if(parser_nav.get_state() == ParserOptions.PARSER):
+
+    elif st.session_state.parser_nav_state == ParserOptions.PARSER:
         parser_component.render()

@@ -53,7 +53,8 @@ def save_settings_df(df):
 
 
 def render():
-    st.write("Settings component")
+    if "settings_df" not in st.session_state or st.session_state.settings_df is None:
+        st.session_state.settings_df = load_settings_df()
 
     col1, col2, col3 = st.columns(3)
 

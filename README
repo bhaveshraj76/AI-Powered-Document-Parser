@@ -1,1 +1,86 @@
-READme
+# AI Powered Document Parser
+
+A Streamlit application for extracting structured JSON and CSV data from documents using Google Gemini. Define your target fields, data types, and descriptions in the UI, upload one or more documents, and export the extracted results.
+
+## Features
+
+- **Custom Extraction Schema**: Add, edit, and delete target fields (`Key Word`, `Type`, `Description`) in the **Extraction Settings** tab, persisted automatically to `settings_data.csv`.
+- **Multi-Format Document Support**: Upload and parse `PDF`, `PNG`, `JPG`, `JPEG`, `WEBP`, `DOCX`, `TXT`, and `CSV` files (single or batch upload).
+- **Document Previews**: View image thumbnails and extracted text previews for PDF, DOCX, and text files before running extraction.
+- **Gemini AI Extraction**: Uses the `google-genai` SDK with selectable models (`gemini-3.6-flash`, `gemini-3.5-flash-lite`, `gemini-3.1-pro-preview`) and strict JSON output.
+- **Multiple Output Views & Exports**: Inspect results as **Formatted JSON**, **Data Table**, or **Raw Output**, and download them as `.json` or `.csv`.
+
+## Project Structure
+
+```text
+AI-Powered-Document-Parser-main/
+├── main.py                                         # Streamlit entry point
+├── requirements.txt                                # Python dependencies
+├── settings_data.csv                               # Persisted extraction schema
+├── constants/
+│   └── constants.py                                # App constants (data types, UI actions)
+├── modules/
+│   └── ai_document_parser/
+│       ├── ai_parser_ui.py                         # Navigation between Settings and Parser
+│       ├── settings_component/
+│       │   └── settings_component.py               # Schema editor & CSV persistence
+│       └── parser_component/
+│           ├── parser_component.py                 # Upload, preview, extraction & export UI
+│           └── gemini_extractor.py                 # PDF/DOCX text extraction & Gemini API client
+└── utils/
+    └── document.py                                 # Document utility helpers
+```
+
+## Prerequisites
+
+- Python 3.10+
+- A Google Gemini API key
+
+## Installation
+
+1. **Clone or open the project directory:**
+   ```bash
+   cd AI-Powered-Document-Parser-main
+   ```
+
+2. **Create and activate a virtual environment (recommended):**
+   ```bash
+   # Windows (PowerShell)
+   python -m venv .venv
+   .venv\Scripts\Activate.ps1
+
+   # macOS / Linux
+   python3 -m venv .venv
+   source .venv/bin/activate
+   ```
+
+3. **Install dependencies:**
+   ```bash
+   pip install streamlit pandas google-genai pypdf python-docx pillow
+   ```
+   *(If `requirements.txt` is populated, you can run `pip install -r requirements.txt`.)*
+
+4. **Configure your Gemini API Key:**
+   - Either set the `GEMINI_API_KEY` environment variable (or add it to `.env`):
+     ```env
+     GEMINI_API_KEY=your_api_key_here
+     ```
+   - Or paste your key directly in the **API Key & Model Configuration** panel inside the **Parser** tab.
+
+## Running the App
+
+```bash
+streamlit run main.py
+```
+
+## Usage
+
+1. **Extraction Settings**:
+   - Open the **Extraction Settings** tab.
+   - Add fields using **Key Word**, **Type** (`Numeric`, `String`), and **Description**, or edit/delete rows directly in the table.
+   - Changes are saved to `settings_data.csv`.
+2. **Parser**:
+   - Switch to the **Parser** tab.
+   - Confirm your Gemini API key and choose a model.
+   - Upload one or more documents and click **Extract JSON**.
+   - Review the extracted data in JSON or table format and download as **JSON** or **CSV**.
